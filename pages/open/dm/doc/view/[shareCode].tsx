@@ -1,5 +1,5 @@
 import { highlightCode } from '@features/fa-admin-pages/components/localPlugins';
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentRef, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AlignLeftOutlined, BookOutlined } from '@ant-design/icons';
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import type { Dm } from "@/types";
@@ -32,7 +32,7 @@ export default function PublicDocReaderPage() {
 function SharedReader({ shareCode }: { shareCode: string }) {
   const { themeDark, setThemeDark } = useContext<ThemeLayoutContextProps>(ThemeLayoutContext);
   const { systemConfig } = useContext(ConfigLayoutContext);
-  const refTree = useRef<{ expandKeys: (id: number) => void }>(null);
+  const refTree = useRef<ComponentRef<typeof BaseTree>>(null);
   const [params, setParams] = useSearchParams();
   const chapter = Number(params.get('chapter'));
   const navigate = useNavigate();
@@ -125,7 +125,7 @@ function SharedReader({ shareCode }: { shareCode: string }) {
                     rootName="全部"
                     showOprBtn={false}
                     showTopBtn={false}
-                    onSelect={(keys: number[]) => { if (keys.length) selectChapter(Number(keys[0])); }}
+                    onSelect={(keys) => { if (keys.length) selectChapter(Number(keys[0])); }}
                     onGetTree={setChapterTree}
                     serviceName="章节"
                     serviceApi={{

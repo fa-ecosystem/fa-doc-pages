@@ -1,4 +1,4 @@
-import { cloneElement, type MouseEvent, useContext, useEffect, useState } from 'react';
+import { cloneElement, type MouseEvent, type ReactElement, useContext, useEffect, useState } from 'react';
 import { FileTextOutlined } from '@ant-design/icons';
 import { get } from 'lodash';
 import { Form, Input, Typography } from 'antd';
@@ -13,6 +13,7 @@ import './DocChapterModal.scss';
 const serviceName = '章节';
 
 interface IProps extends DragModalProps {
+  children?: ReactElement<{ onClick?: (event: MouseEvent) => void }>;
   parentId?: number;
   title?: string;
   record?: Dm.DocChapter;
